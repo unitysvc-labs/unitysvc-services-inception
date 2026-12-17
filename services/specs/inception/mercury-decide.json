@@ -9,7 +9,7 @@
       "metadata_sources": {
         "context_length": "litellm"
       },
-      "mode": "evaluation",
+      "mode": "decisions",
       "parameter_count": null
     },
     "display_name": "Mercury Decide",
