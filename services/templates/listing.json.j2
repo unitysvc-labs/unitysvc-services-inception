@@ -22,7 +22,7 @@
     scripts/update_params.py rebuilds list_price on the nightly populate run
     and would drop a hand-edited description within a day. #}
 {%- set _rate = (' | usage is billed by ' ~ provider_display_name ~ ' directly at ' ~ pricing_note) if pricing_note else '' %}
-  "list_price": {{ dict(list_price, description='Free ~ BYOK' ~ _rate) | tojson }},
+  "list_price": {{ list_price | merge({"description": 'Free ~ BYOK' ~ _rate}) | tojson }},
 {%- endif %}
   "user_access_interfaces": {
     "provider_api": {
@@ -52,7 +52,7 @@
     customer sees and the example they can run cannot disagree. A no-op for
     today's catalog (mercury-2 lists `tools`); it is the guard for the next
     model that does not. Omitted rather than sent as `false`. #}
-{%- if details and "tools" in (details.supported_features or []) %}
+{%- if details and "tools" in (details.supported_features | default([], true)) %}
       "tools": true,
 {%- endif %}
       "sleep": 5
